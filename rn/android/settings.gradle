@@ -1,0 +1,14 @@
+pluginManagement { includeBuild("../node_modules/@react-native/gradle-plugin") }
+plugins { id("com.facebook.react.settings") }
+
+apply from: new File(settingsDir, "node-binary.gradle")
+def nodeBinary = resolveNodeBinary(settingsDir)
+def cliFile = new File(settingsDir, "../node_modules/@react-native-community/cli/build/bin.js").canonicalFile
+
+extensions.configure(com.facebook.react.ReactSettingsExtension) { ex ->
+    ex.autolinkLibrariesFromCommand([nodeBinary, cliFile.absolutePath, "config"])
+}
+
+rootProject.name = 'NativeFileSystem'
+include ':app'
+includeBuild('../node_modules/@react-native/gradle-plugin')

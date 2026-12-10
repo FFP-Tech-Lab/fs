@@ -1,0 +1,59 @@
+/**
+ * Resolves an absolute Node.js binary for Android Studio / Gradle daemons
+ * that inherit a stripped PATH (common with Volta, nvm, fnm, asdf).
+ *
+ * Precedence:
+ * 1. NODE_BINARY environment variable
+ * 2. node.binary in android/local.properties
+ * 3. Well-known install locations
+ * 4. Login-shell `command -v node`
+ * 5. Bare "node" (PATH lookup)
+ *
+ * Usage: resolveNodeBinary(androidDir)
+ */
+ext.resolveNodeBinary = { File androidDir ->
+    def fromEnv = System.getenv("NODE_BINARY")
+    if (fromEnv != null && !fromEnv.trim().isEmpty() && new File(fromEnv).canExecute()) {
+        return fromEnv.trim()
+    }
+
+    def localPropsFile = new File(androidDir, "local.properties")
+    if (localPropsFile.exists()) {
+        def props = new Properties()
+        localPropsFile.withInputStream { props.load(it) }
+        def fromProps = props.getProperty("node.binary")
+        if (fromProps != null && !fromProps.trim().isEmpty() && new File(fromProps).canExecute()) {
+            return fromProps.trim()
+        }
+    }
+
+    def home = System.getProperty("user.home")
+    def candidates = [
+        "${home}/.volta/bin/node",
+        "${home}/.asdf/shims/node",
+        "${home}/.local/share/fnm/current/bin/node",
+        "${home}/.fnm/current/bin/node",
+        "/opt/homebrew/bin/node",
+        "/usr/local/bin/node",
+    ]
+    for (candidate in candidates) {
+        if (new File(candidate).canExecute()) {
+            return candidate
+        }
+    }
+
+    try {
+        def proc = ["bash", "-lc", "command -v node"].execute()
+        proc.waitFor()
+        if (proc.exitValue() == 0) {
+            def path = proc.text.trim()
+            if (!path.isEmpty() && new File(path).canExecute()) {
+                return path
+            }
+        }
+    } catch (Exception ignored) {
+        // Fall through to PATH-based "node".
+    }
+
+    return "node"
+}
