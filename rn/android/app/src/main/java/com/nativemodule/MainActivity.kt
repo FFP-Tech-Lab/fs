@@ -1,4 +1,4 @@
-package com.nativefilesystem
+package com.nativemodule
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate

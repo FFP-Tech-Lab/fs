@@ -1,4 +1,4 @@
-package com.filesystem
+package com.nativemodule
 
 import android.app.Activity
 import android.content.Intent

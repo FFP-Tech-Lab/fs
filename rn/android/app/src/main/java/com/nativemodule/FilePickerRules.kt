@@ -1,4 +1,4 @@
-package com.filesystem
+package com.nativemodule
 
 object FilePickerRules {
   const val ERR_CANCELED = 9010001

@@ -10,11 +10,11 @@
     "test": "jest"
   },
   "codegenConfig": {
-     "name": "FileSystemSpec",
+     "name": "NativeSpec",
      "type": "modules",
      "jsSrcsDir": "specs",
      "android": {
-       "javaPackageName": "com.filesystem"
+       "javaPackageName": "com.nativemodule"
      }
    },
   "dependencies": {

@@ -1,4 +1,4 @@
-package com.filesystem
+package com.nativemodule
 
 import com.facebook.react.BaseReactPackage
 import com.facebook.react.bridge.NativeModule
