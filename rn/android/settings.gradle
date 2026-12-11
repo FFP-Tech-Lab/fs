@@ -9,6 +9,6 @@ extensions.configure(com.facebook.react.ReactSettingsExtension) { ex ->
     ex.autolinkLibrariesFromCommand([nodeBinary, cliFile.absolutePath, "config"])
 }
 
-rootProject.name = 'NativeFileSystem'
+rootProject.name = 'NativeModule'
 include ':app'
 includeBuild('../node_modules/@react-native/gradle-plugin')
